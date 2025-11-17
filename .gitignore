@@ -1,0 +1,12 @@
+#ignora os arquivos de saída gerados
+/output/alunos.csv
+
+# ignora windows thumbnail cache files
+Thumbs.db
+
+# ignora os arquivos de metadados do macOS
+.DS_Store
+
+# ignora arquivos de build
+/build/
+*.o
