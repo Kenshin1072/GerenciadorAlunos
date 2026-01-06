@@ -1,63 +1,41 @@
-## 🎓 Gerenciador de Alunos em C (Análise de Algoritmos e Estruturas de Dados)
+## 🎓 Gerenciador de Alunos em C (Análise de Algoritmos)
 
-[![Linguagem](https://img.shields.io/badge/Linguagem-C-blue.svg)](https://en.wikipedia.org/wiki/C_(programming_language))
-[![Status](https://img.shields.io/badge/Status-Completo-green)](https://github.com/SeuUserDoGitHub/NomeDoSeuRepositorio)
-
-Este projeto é uma aplicação de console em **C puro** para gerenciamento de dados de alunos. Foi desenvolvido com foco na implementação de **Estruturas de Dados** fundamentais (Vetores Dinâmicos) e na **Análise de Algoritmos** de busca e ordenação, incluindo a comparação de desempenho (tempo e métricas).
+Este projeto demonstra o uso de **Vetores Dinâmicos** e a comparação de desempenho entre diferentes algoritmos de ordenação e busca.
 
 ---
 
 ## ⚙️ Destaques Técnicos
 
-O valor central deste projeto reside na sua profundidade técnica, demonstrando os seguintes conceitos de **Ciência da Computação**:
-
 ### 1. Estruturas de Dados
-* **Vetor Dinâmico (`struct Alunos`):** Implementação *do zero* de um Array Dinâmico. O código gerencia explicitamente a memória para crescer e diminuir o vetor de alunos (similar ao `std::vector` do C++).
-    * Uso de `malloc`, `realloc` e `free` para gerenciamento manual de memória.
-    * Implementação de crescimento **exponencial** da capacidade (`capacidade * 2`) para garantir a eficiência $O(1)$ na maioria das inserções.
+* **Vetor Dinâmico:** Implementação manual usando `malloc`, `realloc` e `free`.
+* **Crescimento Exponencial:** A capacidade do vetor dobra sempre que o limite é atingido para garantir eficiência nas inserções.
 
-### 2. Análise de Algoritmos (Ordenação)
-O projeto inclui uma função de **comparação de desempenho** que mede o tempo, o número de comparações e o número de trocas entre diferentes algoritmos, provando as diferenças de complexidade:
-* **Algoritmos Didáticos:** Implementação de **Bubble Sort** e **Insertion Sort** (com coleta de métricas de $O(n^2)$).
-* **Algoritmo Otimizado:** Uso da função padrão **`qsort`** (geralmente Quick Sort otimizado, complexidade $O(n \log n)$).
+### 2. Análise de Algoritmos
+O sistema compara três algoritmos principais para medir tempo, comparações e trocas:
+* **Bubble Sort:** Complexidade $O(n^2)$, ideal para fins didáticos.
+* **Insertion Sort:** Complexidade $O(n^2)$, performa melhor que o Bubble em listas quase ordenadas.
+* **Quick Sort (qsort):** Implementação da biblioteca padrão C, com complexidade média $O(n \log n)$.
 
-### 3. Busca Inteligente
-* **Busca Binária:** Utilizada para pesquisa de alunos por RM (Registro de Matrícula) quando a lista está **ordenada** por RM (complexidade $O(\log n)$).
-* **Busca Linear:** Utilizada quando a lista está **desordenada** ou ordenada por outro campo (complexidade $O(n)$).
-* **Design de Código:** O sistema escolhe automaticamente o algoritmo de busca mais eficiente para o estado atual da lista.
-
-### 4. Modularidade e Encapsulamento
-* O código está refatorado em múltiplos arquivos (`aluno.h`, `aluno.c`, `main.c`) para separar a lógica principal da interface.
-* Utilização de **`static`** nas funções internas (ex: `garantir_capacidade`) em `aluno.c` para garantir o **encapsulamento** e esconder a complexidade interna do módulo.
+### 3. Busca Otimizada
+* **Busca Binária:** Utilizada automaticamente quando a lista está ordenada por RM ($O(\log n)$).
+* [cite_start]**Busca Linear:** Utilizada como fallback quando a lista está desordenada ($O(n)$)[cite: 1].
 
 ---
 
 ## 🛠️ Como Compilar e Rodar
 
-O projeto utiliza um `Makefile` para automatizar o processo de compilação.
-
 ### Pré-requisitos
-* Compilador C (GCC)
-* GNU Make
+* Compilador GCC e GNU Make.
 
 ### Passos
-1.  **Clone o Repositório:**
-    ```bash
-    git clone https://github.com/SeuUserDoGitHub/NomeDoSeuRepositorio.git
-    cd NomeDoSeuRepositorio
-    ```
-2.  **Compile o Projeto:**
-    ```bash
-    make
-    ```
-    *(Isso criará o executável `gerenciador` na pasta `build/`)*
-3.  **Execute a Aplicação:**
+1. **Compile o Projeto:**
+   ```bash
+   make
+2.  **Execute a Aplicação:**
     ```bash
     make run
     ```
-    *(Ou execute diretamente: `./build/gerenciador`)*
-
-### Limpeza
-Para remover os arquivos compilados (`.o` e o executável):
-```bash
-make clean
+3.  **Limpeza:**
+    ```bash
+    make clean
+    ```

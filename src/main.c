@@ -31,9 +31,19 @@ int main()
     do
     {
         menu();
-        scanf("%d", &opcao);
+        if (scanf("%d", &opcao) != 1) {
+            printf("Opção Inválida! Digite apenas números.\n");
+
+            while (getchar() != '\n');
+
+            opcao = -1;
+            continue;
+        }
         switch (opcao)
         {
+        default:
+            printf("Opção inváilda! Digite uma opção entre 0 e 9.\n");
+            break;
         case 1:
             inserir_aluno(&v);
             break;
@@ -48,7 +58,7 @@ int main()
             if (remover_por_rm(&v, rm))
                 printf("Aluno removido com sucesso.\n");
             else
-                printf("Aluno nao encontrado.\n");
+                printf("Aluno não encontrado.\n");
             break;
         }
         case 4:

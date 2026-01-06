@@ -72,7 +72,7 @@ void carregar_alunos(Alunos *v, const char *nome_arquivo)
         garantir_capacidade(v);
         Aluno *a = &v->dados[v->tamanho];
         char nome[32];
-        sscanf(linha, "%d, %31[^,],%lf", &a->rm, nome, &a->media);
+        sscanf(linha, "%d,%31[^,],%lf", &a->rm, nome, &a->media);
         strcpy(a->nome, nome);
         v->tamanho++;
     }
@@ -118,9 +118,11 @@ int remover_por_rm(Alunos *v, int alvo)
 {
     for (int i = 0; i < v->tamanho; i++)
     {
-        if (v->dados[i].rm == alvo)
+        if (v->dados[i].rm == alvo) 
         {
-            memmove(&v->dados[i], &v->dados[i + 1], (v->tamanho - i - 1) * sizeof(Aluno));
+            if (i < v->tamanho - 1) {
+                memmove(&v->dados[i], &v->dados[i + 1], (v->tamanho - i - 1) * sizeof(Aluno));
+            }
             v->tamanho--;
             v->ordenarPor = DESORDENADO;
             return 1;
@@ -312,6 +314,7 @@ static Aluno *clone(const Alunos *v, int tamanho)
 
 void comparacao_tempos(Alunos *v, int tamanho)
 {
+    if (tamanho == 0 ) return;
     Aluno *arr;
     clock_t inicio, fim;
     Metricas m;
@@ -334,7 +337,7 @@ void comparacao_tempos(Alunos *v, int tamanho)
 
     arr = clone(v, tamanho);
     inicio = clock();
-    ordenar_por_media(v); // usa qsort
+    qsort(arr, (size_t)tamanho, sizeof(Aluno), cmp_por_media); // usa qsort
     fim = clock();
     printf("Quick sort (qsort): %.3f ms\n", ms(inicio, fim));
     free(arr);
