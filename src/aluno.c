@@ -88,7 +88,7 @@ void salvar_alunos(Alunos *v, const char *nome_arquivo)
         perror("Erro ao abrir arquivo.");
         return;
     }
-    fprintf(f, "RM,Nome,Media\n");
+    fprintf(f, "RM,Nome,Média\n");
     for (int i = 0; i < v->tamanho; i++)
         fprintf(f, "%d,%s,%.2f\n", v->dados[i].rm, v->dados[i].nome, v->dados[i].media);
     fclose(f);
@@ -141,21 +141,21 @@ void listar_alunos(const Alunos *v)
         return;
     }
     // (Lógica de listar alunos...)
-    printf("\n-----------Alunos com media >= 8.0-----------\n");
+    printf("\n-----------Alunos com média >= 8.0-----------\n");
     for (int i = 0; i < v->tamanho; i++)
     {
         if (v->dados[i].media >= 8.0)
         {
-            printf("RM: %d | Nome: %s | Media: %.2f\n", v->dados[i].rm, v->dados[i].nome, v->dados[i].media);
+            printf("RM: %d | Nome: %s | Média: %.2f\n", v->dados[i].rm, v->dados[i].nome, v->dados[i].media);
         }
     }
 
-    printf("\n-----------Alunos com media >= 6.0 e < 8.0-----------\n");
+    printf("\n-----------Alunos com média >= 6.0 e < 8.0-----------\n");
     for (int i = 0; i < v->tamanho; i++)
     {
         if (v->dados[i].media >= 6.0 && v->dados[i].media < 8.0)
         {
-            printf("RM: %d | Nome: %s | Media: %.2f\n", v->dados[i].rm, v->dados[i].nome, v->dados[i].media);
+            printf("RM: %d | Nome: %s | Média: %.2f\n", v->dados[i].rm, v->dados[i].nome, v->dados[i].media);
         }
     }
 
@@ -164,7 +164,7 @@ void listar_alunos(const Alunos *v)
     {
         if (v->dados[i].media < 6.0)
         {
-            printf("RM: %d | Nome: %s | Media: %.2f\n", v->dados[i].rm, v->dados[i].nome, v->dados[i].media);
+            printf("RM: %d | Nome: %s | Média: %.2f\n", v->dados[i].rm, v->dados[i].nome, v->dados[i].media);
         }
     }
 }

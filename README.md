@@ -1,6 +1,6 @@
 ## 🎓 Gerenciador de Alunos em C (Análise de Algoritmos)
 
-Este projeto demonstra o uso de **Vetores Dinâmicos** e a comparação de desempenho entre diferentes algoritmos de ordenação e busca.
+Este projeto demonstra o uso de **Vetores Dinâmicos** e a comparação de desempenho entre diferentes algoritmos de ordenação e busca. Feito como um projeto durante a aula de Data Structures and Algorithms na FIAP.
 
 ---
 
